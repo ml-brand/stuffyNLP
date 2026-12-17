@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Душный NLP — пост #338</title>
+  <meta name="description" content=" UniRoute vs TokenRouter: как выбрать LLM   Сегодня разберём сразу две статьи: обсудим роутинг моделей на уровне запросов и токенов.     UniRoute: Unified Routing Mixture-of-Experts for Modality-Adapt" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://ml-brand.github.io/stuffyNLP/static/posts/338.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Душный NLP — пост #338" />
+  <meta property="og:description" content=" UniRoute vs TokenRouter: как выбрать LLM   Сегодня разберём сразу две статьи: обсудим роутинг моделей на уровне запросов и токенов.     UniRoute: Unified Routing Mixture-of-Experts for Modality-Adapt" />
+  
+  <meta property="article:published_time" content="2026-12-17T09:45:52+00:00" />
+  <meta property="article:author" content="Душный NLP" />
+  <meta name="twitter:card" content="summary" />
+  
+  <link rel="stylesheet" href="../../style.css" />
+  <script src="../../metrika.js"></script>
+</head>
+<body data-index-href="../index.html">
+  <header class="header">
+    <div class="container">
+      <div class="title-grid single-title">
+        <a class="grid-avatar" href="#" target="_blank" rel="noopener">
+          <img id="channelAvatar" class="channel-avatar" src="../../assets/channel_avatar.jpg" alt="Аватар канала"  />
+        </a>
+        <div class="grid-main">
+          <div class="title-head">
+            <a class="back-link" href="../index.html">← Ко всем постам</a>
+            <a class="badge-chip" id="siteTitleWrap" href="#" target="_blank" rel="noopener"><h1 id="siteTitle">Душный NLP</h1></a>
+            <div class="hero-actions">
+              <a id="subscribeBtn" class="subscribe-btn" href="https://t.me/+1Z41UptsLwszZDE6" target="_blank" rel="noopener" >Подписаться</a>
+              <a class="icon-btn" href="../../post.html?id=338" aria-label="Открыть динамическую страницу поста">↺</a>
+              <button id="themeToggle" class="icon-btn" type="button" aria-label="Переключить тему"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <div id="promoBanner" class="promo-banner" hidden>
+    <div class="container promo-inner">
+      <span class="promo-text"><a href="https://t.me/addlist/5NH3RoVejEI1MGEy">Подпишись на все наши ML каналы. Они классные, отвечаем!</a></span>
+      <button id="promoClose" class="promo-close" type="button" aria-label="Скрыть плашку">×</button>
+    </div>
+  </div>
+  
+
+  <main class="container single-page">
+    <article id="postContainer" class="post post-page" data-post-id="338">
+      <div class="post-header">
+        <div class="right"><span class="post-date" data-iso-date="2026-12-17T09:45:52+00:00">2026-12-17 09:45 UTC</span></div>
+      </div>
+      <div class="post-body"><strong>UniRoute vs TokenRouter: как выбрать LLM</strong><br><br>Сегодня разберём сразу две статьи: обсудим роутинг моделей на уровне запросов и токенов.<br><br><a href="https://arxiv.org/abs/2601.14797" rel="nofollow noopener noreferrer"><strong><u>UniRoute: Unified Routing Mixture-of-Experts for Modality-Adaptive Remote Sensing Change Detection </u></strong></a> <strong>(ICLR 2026) </strong><br><br>Представьте сервис, в котором на запросы отвечают языковые модели из некоторого пула. Если сервису доступно несколько моделей, нужен механизм роутинга, чтобы определять, в какую из них направить запрос. Добавление новой модели в пул может повлечь неочевидные затраты на переобучение роутера. В UniRoute предлагают новый метод роутинга для обновляемого пула моделей. Чтобы подключить новую модель, достаточно получить и оценить её ответы на валидационной выборке: например, на тысяче запросов.<br><br>Валидационные запросы разбивают на кластеры. Модель представляют через её средние ошибки по кластерам. В статье предлагают два режима представления нового запроса:<br><br><strong>Hard assignment.</strong> За оценку ошибки модели берут её среднюю ошибку в ближайшем к запросу кластере. <br><br><strong>Soft assignment.</strong> Используют взвешенное среднее ошибок по кластерам. <br>При выборе модели минимизируют оценку ошибки с поправкой на стоимость. В статье она у  каждой модели фиксирована. На практике стоимость ответа зависит от его длины и может быть скоррелирована с качеством ответа.<br><br><a href="https://arxiv.org/abs/2610.12242" rel="nofollow noopener noreferrer"><strong><u>TokenRouter: Efficient Serving System for Token-Level LLM Routing</u></strong></a> <strong>(NeurIPS 2026) </strong><br><br>Зачем роутить по запросам, если можно по токенам? Статья из Tsinghua University предлагает не новый метод, а оптимальный фреймворк, чтобы при роутинге по токенам не появилось много перфоманс-оверхедов.<br><br>UniRoute выбирает одну модель на весь запрос. Здесь модель может меняться внутри одного ответа — после каждого токена. Когда переключаться, решает алгоритм: в статье использовали CITER, R2R, R-Stitch, Co-LLM или ME, но можно использовать и другие решения для политики выбора следующей модели. TokenRouter исполняет эту политику. По сути, это serving-фреймворк на базе SGLang: координирует модели, состояние запросов и батчи.<br><br>У каждой модели свой subserver: запросы переходят между subserver’ами, а модели независимо обрабатывают доставшиеся им батчи — каждая в своём темпе.<br><br>TokenRouter повышает пропускную способность в экспериментах, но по статье трудно оценить практическую выгоду: объём вычислений и пиковое потребление VRAM отдельно не измеряли. В отличие от speculative decoding, роутинг токенов не гарантирует сохранения качества целевой модели.<br><br><em>Разбор подготовила </em><tg-emoji emoji-id="5224192932302565805">❣</tg-emoji> <em>Анастасия Линич</em><br><br><a href="https://t.me/+A3P9VvxD16VhY2M6" rel="nofollow noopener noreferrer">Душный NLP</a></div>
+      <div class="actions">
+        <span>652 просмотров · 5 реакций</span>
+        <span class="action-links"><a href="https://t.me/stuffyNLP/338" target="_blank" rel="noopener">Открыть в Telegram</a> · <a href="../index.html">К списку постов</a> · <a href="./338.html">Ссылка на этот пост</a></span>
+      </div>
+    </article>
+
+    <div class="pager single-nav">
+      <a id="prevPost" class="nav-link disabled" href="#" style="visibility:hidden">← Более новый</a>
+      <a id="nextPost" class="nav-link" href="./335.html" style="visibility:visible">Более старый →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>based on <a href="https://github.com/ml-brand/tg-to-gh-pages" target="_blank" rel="noopener">tg-to-gh-pages</a> (created by <a href="https://github.com/ml-brand" target="_blank" rel="noopener">ML Brand</a>)</span>
+        <a id="repoLink" href="https://github.com/ml-brand/tg-to-gh-pages" target="_blank" rel="noopener">Do the same with your channel.</a>
+        <span class="footer-links">
+          static copy ·
+          <a href="../../feed.xml" target="_blank" rel="noopener">RSS</a> ·
+          <a href="../../atom.xml" target="_blank" rel="noopener">Atom</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.__STATIC_POSTS = [{"id": 338, "media": []}];
+    window.__STATIC_META = {"title": "Душный NLP", "username": "stuffyNLP", "channel": "stuffyNLP", "last_sync_utc": "2026-12-17T10:36:23Z", "posts_count": 168, "last_seen_message_id": 338, "stats": {"new": 163, "updated": 56, "media_downloaded": 162}, "avatar": "assets/channel_avatar.jpg", "meta_schema_version": "1.0.0", "posts_schema_version": "1.0.0"};
+  </script>
+  <script src="../../common.js"></script>
+  <script src="../../static.js"></script>
+</body>
+</html>
